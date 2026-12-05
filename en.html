@@ -146,7 +146,7 @@ footer b{color:#fff}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
 @media(max-width:900px){.hero .top,.tri,.phil .wrap,.limits,.reqg{grid-template-columns:minmax(0,1fr)}.res{position:static}.stations{grid-template-columns:minmax(0,1fr)}.stations li{padding:0 0 18px;padding-inline-start:48px}.stations li::before{top:0;bottom:0;inset-inline-start:14px;inset-inline-end:auto;width:4px;height:auto}.stations li:last-child::before{background:linear-gradient(var(--ind),var(--go))}.stations i{top:0;inset-inline-start:2px}}
-@media(max-width:600px){nav ul{display:none}.offer,.fields .two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav{position:static}nav .wrap{gap:12px;flex-wrap:nowrap}nav .btn{min-height:40px;padding:0 14px;font-size:14px;margin-inline-start:auto;white-space:nowrap}.brand{font-size:22px}nav ul{display:none}.offer,.fields .two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#rider{display:none}}
 </style>
 </head>
@@ -405,7 +405,13 @@ function services(){
  $("k-fp").textContent=P.lo?"Founders' price for the first "+FSEATS+" clients: "+rng(P.lo,P.hi,1-FOUNDERS,100):"";
  $("pk-all").innerHTML=["sole","never","small","custom"].map(k=>`<tr${k===id?' class="on"':""}><td>${PK[k].n}</td><td>${PK[k].lo?rng(PK[k].lo,PK[k].hi):"After assessment"}</td></tr>`).join("");
 }
-const ENDPOINT="https://formsubmit.co/ajax/ama@qasd.sa";
+const ENDPOINT="https://formsubmit.co/ajax/ama@qasd.sa",NATIVE="https://formsubmit.co/ama@qasd.sa";
+function postNative(data){
+ const fm=document.createElement("form");fm.method="POST";fm.action=NATIVE;fm.acceptCharset="UTF-8";fm.style.display="none";
+ const d=Object.assign({},data,{_next:location.origin+location.pathname+"?sent=1#request"});
+ for(const k in d){const i=document.createElement("input");i.type="hidden";i.name=k;i.value=d[k];fm.appendChild(i)}
+ document.body.appendChild(fm);fm.submit();
+}
 $("rf").addEventListener("submit",async e=>{
  e.preventDefault();
  const out=$("r-out"),f=e.target,v=id=>$(id).value.trim();
@@ -426,7 +432,7 @@ $("rf").addEventListener("submit",async e=>{
   if(!r.ok||j.success==="false"||j.success===false)throw new Error(j.message||r.status);
   show("Thank you, we have your request. We will contact you within two working days.",true);f.reset();
  }catch(err){
-  show("We could not send it right now. Please email ama@qasd.sa directly and paste the summary from your result.");
+  try{postNative(data);return}catch(e2){show("We could not send it right now. Please email ama@qasd.sa directly and paste the summary from your result.")}
  }finally{$("r-send").disabled=false;$("r-send").textContent="Send request"}
 });
 let last;
@@ -451,6 +457,7 @@ $("copy").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(txt);toast("Summary copied")}catch(e){toast("Copying is not available here")}
 });
 render();
+if(/[?&]sent=1/.test(location.search)){const o=$("r-out");o.hidden=false;o.className="msg ok";o.textContent="Thank you, we have your request. We will contact you within two working days.";try{history.replaceState(null,"",location.pathname+"#request")}catch(e){}setTimeout(()=>$("request").scrollIntoView(),100)}
 }
 </script>
 </body>
