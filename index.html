@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كبوة صفحة الهبوط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* VOICE occasion, hushed and dignified: a calm exit, not a sales pitch
+   IDEA the Jawad mark itself: a circle with a line that loops inside and rides out, becoming the road to closure
+   PICTURE the mark drawn large across the indigo hero, its line running out into a road of stations ending in a new shoot
+   COLOUR indigo ground, white, pale lavender support, one fresh shoot green for the finished path
+   TYPE Reem Kufi for display, IBM Plex Sans Arabic for text
+   LAYOUT hero band with title in the start corner and the road under it full width; triage form and live result side by side, stacked on phone */
+:root{color-scheme:light dark;--ind:#2b2d8e;--deep:#1b1c5c;--bg:light-dark(#ffffff,#12132e);--ink:light-dark(#15163a,#ecebff);--soft:light-dark(#efeefe,#1d1f4a);--line:light-dark(#d9d8f3,#33366e);--mut:light-dark(#4d4f7a,#b9b8e6);--go:#2fae6a;--warn:light-dark(#b3361f,#ff8a73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.25;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:20px}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+nav{background:var(--deep);color:#fff;position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Reem Kufi";font-size:26px;text-decoration:none;font-weight:700}
+.brand svg{width:34px;height:34px}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;margin-inline-start:auto;flex-wrap:wrap}
+nav ul a{text-decoration:none;opacity:.88;font-size:15px}
+nav ul a:hover{opacity:1;text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn.w{background:#fff;color:var(--deep)}
+.btn.i{background:var(--ind);color:#fff}
+.btn.o{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn:focus-visible,input:focus-visible+span,summary:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.hero{background:var(--ind);color:#fff;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(36px,5.2vw,58px);line-height:1.15}
+.hero .lead{font-size:18px;max-width:34em;margin-top:16px;color:#e4e3ff}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.quote{border-inline-start:3px solid #fff;padding-inline-start:18px;font-family:"Reem Kufi";font-size:clamp(22px,2.4vw,28px);line-height:1.6;color:#fff}
+.quote small{display:block;font:14px/1.6 "IBM Plex Sans Arabic";color:#cfcdfa;margin-top:8px}
+.road{display:block;width:100%;height:clamp(170px,24vw,300px);margin-top:24px}
+.preview{background:var(--soft);color:var(--mut);font-size:14px;text-align:center;padding:8px 16px}
+.tri{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:28px}
+.sub{color:var(--mut);margin-top:10px;max-width:46em}
+form{display:grid;gap:18px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:16px 18px 18px;margin:0;background:var(--bg)}
+legend{font-weight:700;padding:0 6px;font-size:16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opts span{display:flex;align-items:center;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;cursor:pointer;background:var(--bg)}
+.opts input:checked+span{background:var(--ind);border-color:var(--ind);color:#fff}
+.opts label:hover span{border-color:var(--ind)}
+fieldset[hidden]{display:none}
+.res{position:sticky;top:84px;background:var(--soft);border-radius:18px;padding:clamp(20px,2.6vw,30px);border:1px solid var(--line)}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:var(--ind);padding:4px 12px;border-radius:999px}
+.tag.r{background:var(--warn)}
+.res h3{font-size:clamp(24px,2.6vw,32px);margin-top:12px}
+.res .why{margin-top:8px;color:var(--mut)}
+.flags{display:grid;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.flags li{background:var(--bg);border-radius:10px;padding:10px 14px;font-size:15px;border-inline-start:3px solid var(--warn)}
+.steps{counter-reset:s;list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0}
+.steps li{counter-increment:s;position:relative;padding:0 46px 16px 0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--ind);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.steps li::after{content:"";position:absolute;right:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block}
+.steps span{color:var(--mut);font-size:15px}
+.res .bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.note{font-size:13.5px;color:var(--mut);margin-top:14px}
+.path{background:var(--soft)}
+.stations{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:32px;list-style:none;padding:0}
+.stations li{position:relative;padding:58px 10px 0 14px}
+.stations li::before{content:"";position:absolute;top:22px;right:0;left:0;height:4px;background:var(--ind)}
+.stations li:last-child::before{background:linear-gradient(to left,var(--ind),var(--go))}
+.stations i{position:absolute;top:10px;right:6px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:4px solid var(--ind)}
+.stations li:last-child i{border-color:var(--go);background:var(--go)}
+.stations b{display:block;font-size:17px}
+.stations span{font-size:14.5px;color:var(--mut);display:block;margin-top:4px}
+.offer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.offer div{border-top:2px solid var(--ind);padding-top:14px}
+.offer p{color:var(--mut);margin-top:6px}
+.limits{margin-top:28px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.limits ul{margin:8px 0 0;padding-inline-start:20px;color:var(--mut)}
+.phil{background:var(--deep);color:#fff}
+.phil .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.phil .lines{font-family:"Reem Kufi";font-size:clamp(22px,2.6vw,30px);line-height:1.8}
+.phil p{color:#dcdbfb}
+.phil p+p{margin-top:12px}
+.faq{display:grid;gap:10px;margin-top:22px;max-width:860px}
+details{border:1px solid var(--line);border-radius:12px;padding:0 18px}
+summary{cursor:pointer;font-weight:700;min-height:52px;display:flex;align-items:center}
+details p{padding-bottom:16px;color:var(--mut)}
+.cta{background:var(--ind);color:#fff;text-align:start}
+.cta .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta p{color:#dcdbfb;margin-top:6px}
+footer{background:var(--deep);color:#cfcdfa;font-size:14px}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+footer b{color:#fff}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+@media(max-width:900px){.hero .top,.tri,.phil .wrap,.limits{grid-template-columns:minmax(0,1fr)}.res{position:static}.stations{grid-template-columns:minmax(0,1fr)}.stations li{padding:0 48px 18px 0}.stations li::before{top:0;bottom:0;right:14px;left:auto;width:4px;height:auto}.stations li:last-child::before{background:linear-gradient(var(--ind),var(--go))}.stations i{top:0;right:2px}}
+@media(max-width:600px){nav ul{display:none}.offer{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#rider{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#fff" stroke-width="3"/><path d="M8 30C14 26 26 24 24 16c-1.5-5-8-3.5-7 1 1.2 5 10 6 20 1" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>كبوة</a>
+  <ul><li><a href="#check">افحص حالتك</a></li><li><a href="#path">مسار الإقفال</a></li><li><a href="#what">ماذا نقدّم</a></li><li><a href="#why">فلسفتنا</a></li><li><a href="#faq">أسئلة</a></li></ul>
+  <a class="btn w" href="#check">ابدأ الفحص</a>
+</div></nav>
+
+<header class="band hero" id="top">
+  <div class="wrap top">
+    <div>
+      <h1>أقفل شركتك بخطوات واضحة، واخرج منها مرفوع الرأس</h1>
+      <p class="lead">كبوة منصة رقمية ترتّب لك التخارج والتصفية الاختيارية وإقفال الشركة: تفرز حالتك من البداية، وتحوّلها إلى قائمة مهام ومستندات، وتتابع معك حتى شطب السجل.</p>
+      <div class="acts"><a class="btn w" href="#check">افحص حالة شركتك في دقيقتين</a><a class="btn o" href="#path">كيف يعمل المسار</a></div>
+    </div>
+    <blockquote class="quote" style="margin:0">الجوادُ يبقى جواداً وإن كبا
+      <small>الإقفال المرتّب ليس نهاية الطريق؛ هو تصفية الموقف، وحفظ الحقوق، واستخلاص الدرس قبل الانطلاقة التالية.</small></blockquote>
+  </div>
+  <svg class="road" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="g" x1="1" x2="0"><stop offset="0" stop-color="#fff"/><stop offset=".85" stop-color="#c9c7ff"/><stop offset="1" stop-color="#2fae6a"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+    <rect width="1200" height="300" fill="#2b2d8e"/>
+    <path d="M0 300V250C200 236 420 262 640 246S1000 226 1200 240V300Z" fill="#24267c"/>
+    <path d="M0 300V272C260 262 520 286 800 270S1080 262 1200 266V300Z" fill="#1b1c5c"/>
+    <circle cx="1020" cy="140" r="150" fill="url(#glow)"/>
+    <circle cx="1020" cy="140" r="96" fill="none" stroke="#fff" stroke-width="10"/>
+    <path id="rp" d="M1130 250C1060 238 980 214 1010 150c22-48 78-24 64 14-16 44-110 60-170 66C760 244 600 196 460 214S220 250 70 236" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round"/>
+    <g fill="#2b2d8e" stroke="#fff" stroke-width="5">
+      <circle cx="850" cy="232" r="11"/><circle cx="700" cy="218" r="11"/><circle cx="560" cy="206" r="11"/><circle cx="420" cy="218" r="11"/><circle cx="270" cy="238" r="11"/>
+    </g>
+    <circle cx="70" cy="236" r="13" fill="#2fae6a"/>
+    <g fill="#2fae6a"><path d="M70 222c0-24 4-40 22-52-2 20-8 36-22 52z"/><path d="M70 226c-2-20-10-32-28-38 4 18 12 30 28 38z" opacity=".8"/></g>
+    <circle id="rider" r="7" fill="#fff"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#rp"/></animateMotion></circle>
+  </svg>
+</header>
+<div class="preview">معاينة أولية خاصة: النصوص والخطوات إرشادية عامة ولم تُراجَع بعد من مختص نظامي.</div>
+
+<section class="band" id="check"><div class="wrap">
+  <h2>افحص حالة شركتك</h2>
+  <p class="sub">سبعة أسئلة قصيرة. النتيجة تتحدّث مع كل إجابة، وتعطيك المسار الأقرب لحالتك وأول خطواته. لا يُرسل شيء من إجاباتك إلى أي جهة.</p>
+  <div class="tri">
+    <form id="f" onsubmit="return false">
+      <fieldset><legend>ما الذي تريده؟</legend><div class="opts" data-q="goal"></div></fieldset>
+      <fieldset><legend>ما نوع الكيان؟</legend><div class="opts" data-q="type"></div></fieldset>
+      <fieldset id="fs-agree"><legend>هل الشركاء متفقون على القرار؟</legend><div class="opts" data-q="agree"></div></fieldset>
+      <fieldset><legend>كيف يبدو الوضع المالي اليوم؟</legend><div class="opts" data-q="money"></div></fieldset>
+      <fieldset><legend>هل لدى الكيان موظفون مسجّلون؟</legend><div class="opts" data-q="staff"></div></fieldset>
+      <fieldset><legend>هل النشاط ما زال قائماً؟</legend><div class="opts" data-q="ops"></div></fieldset>
+      <fieldset><legend>هل توجد قضايا أو مطالبات قائمة؟</legend><div class="opts" data-q="claims"></div></fieldset>
+      <button class="btn o" type="button" id="reset" style="justify-self:start">ابدأ من جديد</button>
+    </form>
+    <aside class="res" aria-live="polite">
+      <span class="tag" id="r-tag"></span>
+      <h3 id="r-title"></h3>
+      <p class="why" id="r-why"></p>
+      <ul class="flags" id="r-flags"></ul>
+      <ol class="steps" id="r-steps"></ol>
+      <div class="bar"><button class="btn i" type="button" id="copy">انسخ الملخّص</button></div>
+      <p class="note">هذه نتيجة إرشادية من برنامج، وليست رأياً قانونياً أو محاسبياً. القرار النهائي يُبنى مع محامٍ ومحاسب مرخّصين.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band path" id="path"><div class="wrap">
+  <h2>مسار الإقفال في ست محطات</h2>
+  <p class="sub">هذا هو المسار المعتاد لتصفية شركة قادرة على سداد التزاماتها. ترتّب كبوة كل محطة كمهام ومستندات ومواعيد، ويُظهر لك أين تقف.</p>
+  <ol class="stations">
+    <li><i></i><b>القرار</b><span>قرار الشركاء أو المالك بالحل والتصفية، وتعيين المصفّي.</span></li>
+    <li><i></i><b>القيد والإعلان</b><span>قيد الشركة "تحت التصفية" عبر المركز السعودي للأعمال، وإشعار الدائنين.</span></li>
+    <li><i></i><b>الجرد</b><span>حصر الأصول والالتزامات والعقود مع المحاسب.</span></li>
+    <li><i></i><b>التسويات</b><span>مستحقات الموظفين، والزكاة والضريبة، والموردون والإيجارات.</span></li>
+    <li><i></i><b>الحساب الختامي</b><span>سداد الديون، ثم توزيع ما يبقى، واعتماد حساب التصفية.</span></li>
+    <li><i></i><b>الشطب</b><span>إلغاء التراخيص، وإقفال الحساب البنكي، وشطب السجل التجاري.</span></li>
+  </ol>
+</div></section>
+
+<section class="band" id="what"><div class="wrap">
+  <h2>ماذا تقدّم كبوة</h2>
+  <p class="sub">كبوة برنامج وإرشاد وتنسيق. نرتّب الطريق ونتابعه معك، والأعمال المهنية المرخّصة يتولاها أصحابها.</p>
+  <div class="offer">
+    <div><h3>فرز الحالة من البداية</h3><p>أسئلة قصيرة تحدّد المسار الأقرب: تخارج شريك، أو تصفية اختيارية، أو إحالة لمسار الإفلاس عند تعثّر السداد.</p></div>
+    <div><h3>قائمة مهام ومستندات حيّة</h3><p>كل محطة تتحول إلى مهام بأسماء أصحابها ومواعيدها والمستندات المطلوبة لها، في ملف واحد.</p></div>
+    <div><h3>تنسيق المختصين</h3><p>مساحة مشتركة لك وللمحامي والمحاسب والمصفّي، بدل الرسائل المتفرقة والملفات الضائعة.</p></div>
+    <div><h3>متابعة حتى الشطب</h3><p>تذكيرات وتتبّع للجهات: المركز السعودي للأعمال، وهيئة الزكاة والضريبة والجمارك، والتأمينات، وقوى، وبلدي.</p></div>
+  </div>
+  <div class="limits">
+    <div><h3>ما تفعله كبوة</h3><ul><li>يرتّب الإجراءات ويشرحها بلغة واضحة</li><li>يجهّز قوائم المستندات والنماذج الأولية للمراجعة</li><li>يتابع المهام والمواعيد مع كل الأطراف</li></ul></div>
+    <div><h3>ما لا تفعله كبوة</h3><ul><li>لا يقدّم استشارة قانونية ولا يترافع</li><li>لا يعمل مصفّياً ولا أميناً للإفلاس</li><li>لا يعتمد قوائم مالية ولا يقدّم تقييماً مالياً</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band phil" id="why"><div class="wrap">
+  <div class="lines">الجوادُ يبقى جواداً وإن كبا<br>والكريمُ يبقى كريماً وإن افتقر<br>والقويُّ يبقى قويّاً وإن انكسر</div>
+  <div>
+    <h2 style="margin-bottom:14px">إحسان الخروج مهارة</h2>
+    <p>نرى التعثّر كخريف الشجرة: تسقط الأوراق ويبقى الجذع. الحال مؤقتة، وتحتاج علاجاً منظّماً حتى لا تتحول إلى عبء مزمن.</p>
+    <p>لذلك بُنيت كبوة ليجعل الإقفال عملاً مرتّباً يحفظ حقوق الشركاء والموظفين والدائنين، ويحفظ معها كرامة صاحب المشروع وقدرته على البدء من جديد.</p>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+  <h2>أسئلة شائعة</h2>
+  <div class="faq">
+    <details><summary>هل كبوة مكتب محاماة أو جهة تصفية؟</summary><p>لا. كبوة منتج برمجي من شركة قصد للتقنيات، يقدّم الإرشاد والتنظيم والمتابعة. الأعمال القانونية والمحاسبية وأعمال المصفّي يقوم بها مختصون مرخّصون تختارهم أنت.</p></details>
+    <details><summary>ما الفرق بين التخارج والتصفية؟</summary><p>التخارج يعني خروج شريك أو أكثر مع استمرار الشركة، عبر نقل الحصص وتعديل عقد التأسيس. التصفية تعني إنهاء الشركة نفسها: بيع الأصول، وسداد الديون، وتوزيع ما يبقى، ثم شطب السجل.</p></details>
+    <details><summary>ماذا لو كانت الديون أكبر من الأصول؟</summary><p>عندها قد لا تكون التصفية الاختيارية العادية هي المسار الصحيح، وتُدرس إجراءات نظام الإفلاس مثل التسوية الوقائية أو إعادة التنظيم المالي أو التصفية. تحيلك كبوة في هذه الحالة إلى مختص مرخّص قبل أي خطوة.</p></details>
+    <details><summary>كم يستغرق إقفال الشركة؟</summary><p>يختلف بحسب حجم الالتزامات وعدد الجهات والموظفين ووجود قضايا. الفحص أعلاه يبيّن العوامل التي تطيل المدة في حالتك.</p></details>
+    <details><summary>هل تُحفظ إجاباتي؟</summary><p>في هذه المعاينة لا تغادر الإجابات متصفحك ولا تُرسل إلى أي جهة.</p></details>
+  </div>
+</div></section>
+
+<section class="band cta"><div class="wrap">
+  <div><h2>كبوة قيد الإطلاق</h2><p>نبني النسخة الأولى الآن مع عدد محدود من أصحاب الشركات الراغبين في إقفال مرتّب.</p></div>
+  <a class="btn w" href="#check">افحص حالتك الآن</a>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b>كبوة</b> (kabwah.com) منتج من <b>شركة قصد للتقنيات</b>، سجل تجاري 1009052478، ملهم.</div>
+  <div>كبوة لا تقدّم خدمات قانونية. المحتوى إرشادي عام.</div>
+</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const Q={
+ goal:[["close","إقفال الكيان كلياً"],["exit","خروج شريك واستمرار الشركة"],["unsure","لم أقرر بعد"]],
+ type:[["llc1","ذات مسؤولية محدودة بمالك واحد"],["llc","ذات مسؤولية محدودة بعدة شركاء"],["sjsc","مساهمة أو مساهمة مبسطة"],["sole","مؤسسة فردية"]],
+ agree:[["all","نعم، بالإجماع"],["most","أغلبية فقط"],["no","يوجد خلاف"]],
+ money:[["ok","الأصول تغطي الالتزامات"],["tight","متقاربة أو غير متأكد"],["neg","الالتزامات أكبر"]],
+ staff:[["none","لا يوجد"],["sa","سعوديون فقط"],["mix","يشمل مقيمين"]],
+ ops:[["stop","متوقف"],["run","ما زال يعمل"]],
+ claims:[["no","لا"],["yes","نعم"]]
+};
+const def={goal:"close",type:"llc",agree:"all",money:"ok",staff:"sa",ops:"run",claims:"no"};
+let st=Object.assign({},def);
+const $=id=>document.getElementById(id);
+for(const box of document.querySelectorAll(".opts")){
+ const k=box.dataset.q;
+ box.innerHTML=Q[k].map(([v,t])=>`<label><input type="radio" name="${k}" id="${k}-${v}" value="${v}"><span>${t}</span></label>`).join("");
+}
+const S=(b,s)=>({b,s});
+function plan(a){
+ const flags=[],steps=[];let tag="مسار مقترح",risk=false,title,why;
+ const solo=a.type==="sole"||a.type==="llc1";
+ if(a.money==="neg"){
+  title="مسار الإفلاس أولاً";risk=true;tag="يحتاج مختصاً قبل أي خطوة";
+  why="عندما تزيد الالتزامات على الأصول، قد لا تكون التصفية الاختيارية العادية مناسبة. نظام الإفلاس يتيح إجراءات مثل التسوية الوقائية وإعادة التنظيم المالي والتصفية.";
+  steps.push(S("أوقف تراكم الالتزامات","جمّد التعاقدات والمصروفات غير الضرورية فوراً."),S("أعدّ قائمة الدائنين والأصول","بالمبالغ والتواريخ والضمانات، مع محاسب."),S("استشر محامياً أو أمين إفلاس مرخّصاً","لاختيار الإجراء الأنسب قبل أي بيع أو سداد انتقائي."),S("ابدأ الإجراء المختار","وتتابع كبوة المهام والمستندات معك ومع المختص."));
+ }else if(a.goal==="exit"&&a.type!=="sole"&&a.type!=="llc1"){
+  title="تخارج شريك مع استمرار الشركة";
+  why="الشركة تستمر، وما يتغيّر هو ملكية الحصص. المسار أقصر من التصفية لكنه يحتاج اتفاقاً واضحاً على القيمة والشروط.";
+  steps.push(S("اتفاق على قيمة الحصص وشروط الخروج","ويُستعان بمقيّم معتمد عند الحاجة."),S("عقد نقل الحصص أو الأسهم","يُصاغ ويُراجع مع محامٍ."),S("تعديل عقد التأسيس أو النظام الأساس","وقيد التعديل عبر المركز السعودي للأعمال."),S("تحديث المفوّضين والجهات","البنك، وهيئة الزكاة والضريبة والجمارك، والتأمينات، والعقود القائمة."));
+ }else if(a.type==="sole"){
+  title="شطب مؤسسة فردية";
+  why="المؤسسة الفردية لا تحتاج قرار شركاء ولا مصفّياً، لكن صاحبها مسؤول شخصياً عن التزاماتها، فتُسوّى كلها قبل الشطب.";
+  steps.push(S("حصر الالتزامات وتسويتها","موردون، إيجارات، اشتراكات، قروض."),S("الإقرارات الختامية","لدى هيئة الزكاة والضريبة والجمارك، وإلغاء تسجيل ضريبة القيمة المضافة إن وُجد."),S("إلغاء التراخيص","رخصة بلدي وأي تراخيص نشاط أخرى."),S("طلب شطب السجل التجاري","عبر المركز السعودي للأعمال، ثم إقفال الحساب البنكي."));
+ }else{
+  title=a.goal==="unsure"?"التصفية الاختيارية هي الأقرب":"تصفية اختيارية منظّمة";
+  why=a.goal==="unsure"?"إجاباتك تشير إلى شركة قادرة على السداد. قارن أولاً بين إقفالها وبين تخارج بعض الشركاء، ثم امضِ في المسار المختار.":"الشركة قادرة على سداد التزاماتها، فالمسار المعتاد هو حل الشركة وتعيين مصفٍّ وتسوية كل شيء ثم الشطب.";
+  if(a.money==="tight")steps.push(S("قائمة مركز مالي محدّثة","مع محاسب، للتأكد أن الأصول تغطي الالتزامات قبل القرار."));
+  steps.push(S(solo?"قرار المالك بالحل وتعيين المصفّي":"قرار الشركاء بالحل وتعيين المصفّي","وتوثيقه حسب عقد التأسيس."),S("قيد الشركة تحت التصفية","عبر المركز السعودي للأعمال، وإشعار الدائنين."),S("جرد الأصول والالتزامات","وإعداد القائمة الافتتاحية للتصفية."));
+  if(a.staff!=="none")steps.push(S("تسوية مستحقات الموظفين","وإقفال ملفاتهم في التأمينات وقوى"+(a.staff==="mix"?" ومنصة مقيم.":".")));
+  steps.push(S("الإقرارات الختامية والتسويات","الزكاة والضريبة، والموردون، ثم توزيع الفائض."),S("الحساب الختامي والشطب","إلغاء التراخيص وإقفال الحساب البنكي وشطب السجل."));
+ }
+ if(a.money==="tight"&&a.goal!=="exit")flags.push("الوضع المالي غير محسوم: لا تبدأ القرار قبل قائمة مركز مالي، فقد يتغيّر المسار كله.");
+ if(!solo&&a.agree==="no"){flags.push("خلاف الشركاء يوقف المسار: وثّق نقاط الخلاف، واطلب وساطة أو استشارة محامٍ قبل أي قرار.");risk=true}
+ if(!solo&&a.agree==="most")flags.push("الأغلبية قد لا تكفي: راجع النسبة المطلوبة للحل أو التعديل في عقد التأسيس.");
+ if(a.claims==="yes"){flags.push("القضايا والمطالبات القائمة تؤخّر الشطب عادةً: احصرها مع محامٍ من الآن.");risk=true}
+ if(a.ops==="run"&&a.goal!=="exit")flags.push("النشاط قائم: أوقف التعاقدات الجديدة، وراجع شروط إنهاء الإيجار والعقود والاشتراكات.");
+ if(a.staff==="mix"&&a.money==="neg")flags.push("لديك عمالة مقيمة: ترتيب أوضاعهم النظامية جزء من أي مسار.");
+ if(a.type==="sole"&&a.goal==="exit")flags.push("المؤسسة الفردية ليس فيها شركاء، لذا عرضنا مسار الشطب.");
+ if(a.type==="llc1"&&a.goal==="exit")flags.push("الشركة بمالك واحد: خروجه يعني بيع الشركة أو إقفالها. عرضنا مسار الإقفال.");
+ return {tag:risk?"انتبه قبل البدء":tag,risk,title,why,flags,steps};
+}
+let last;
+function render(){
+ const solo=st.type==="sole"||st.type==="llc1";
+ $("fs-agree").hidden=solo;
+ for(const k in Q)for(const [v] of Q[k]){const el=$(k+"-"+v);if(el)el.checked=st[k]===v}
+ const p=last=plan(st);
+ $("r-tag").textContent=p.tag;$("r-tag").className="tag"+(p.risk?" r":"");
+ $("r-title").textContent=p.title;$("r-why").textContent=p.why;
+ $("r-flags").innerHTML=p.flags.map(f=>`<li>${f}</li>`).join("");
+ $("r-steps").innerHTML=p.steps.map(x=>`<li><b>${x.b}</b><span>${x.s}</span></li>`).join("");
+ try{localStorage.setItem("kabwah-triage",JSON.stringify(st))}catch(e){}
+}
+try{const s=JSON.parse(localStorage.getItem("kabwah-triage")||"null");if(s)st=Object.assign({},def,s)}catch(e){}
+$("f").addEventListener("change",e=>{if(e.target.name){st[e.target.name]=e.target.value;render()}});
+$("reset").addEventListener("click",()=>{st=Object.assign({},def);render()});
+const toast=t=>{const el=$("toast");el.textContent=t;el.classList.add("on");setTimeout(()=>el.classList.remove("on"),2200)};
+$("copy").addEventListener("click",async()=>{
+ const p=last,txt=["نتيجة فحص كبوة: "+p.title,p.why,...p.flags.map(f=>"تنبيه: "+f),...p.steps.map((x,i)=>(i+1)+". "+x.b+": "+x.s),"نتيجة إرشادية وليست رأياً قانونياً."].join("\n");
+ try{await navigator.clipboard.writeText(txt);toast("نُسخ الملخّص")}catch(e){toast("تعذّر النسخ في هذا العرض")}
+});
+render();
+}
+</script>
+</body>
+</html>
