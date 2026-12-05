@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>كبوة صفحة الهبوط</title>
+<title>كبوة | تصفية وإقفال الشركات في السعودية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
@@ -13,7 +13,7 @@
    COLOUR indigo ground, white, pale lavender support, one fresh shoot green for the finished path
    TYPE Reem Kufi for display, IBM Plex Sans Arabic for text
    LAYOUT hero band with title in the start corner and the road under it full width; triage form and live result side by side, stacked on phone */
-:root{color-scheme:light dark;--ind:#2b2d8e;--deep:#1b1c5c;--bg:light-dark(#ffffff,#12132e);--ink:light-dark(#15163a,#ecebff);--soft:light-dark(#efeefe,#1d1f4a);--line:light-dark(#d9d8f3,#33366e);--mut:light-dark(#4d4f7a,#b9b8e6);--go:#2fae6a;--warn:light-dark(#b3361f,#ff8a73)}
+:root{--end:left;color-scheme:light dark;--ind:#2b2d8e;--deep:#1b1c5c;--bg:light-dark(#ffffff,#12132e);--ink:light-dark(#15163a,#ecebff);--soft:light-dark(#efeefe,#1d1f4a);--line:light-dark(#d9d8f3,#33366e);--mut:light-dark(#4d4f7a,#b9b8e6);--go:#2fae6a;--warn:light-dark(#b3361f,#ff8a73)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -32,6 +32,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px m
 nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;margin-inline-start:auto;flex-wrap:wrap}
 nav ul a{text-decoration:none;opacity:.88;font-size:15px}
 nav ul a:hover{opacity:1;text-decoration:underline}
+.lang{color:#fff;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 6px}
+.lang:hover{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer}
 .btn.w{background:#fff;color:var(--deep)}
 .btn.i{background:var(--ind);color:#fff}
@@ -66,9 +68,9 @@ fieldset[hidden]{display:none}
 .flags{display:grid;gap:8px;margin:16px 0 0;padding:0;list-style:none}
 .flags li{background:var(--bg);border-radius:10px;padding:10px 14px;font-size:15px;border-inline-start:3px solid var(--warn)}
 .steps{counter-reset:s;list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0}
-.steps li{counter-increment:s;position:relative;padding:0 46px 16px 0}
-.steps li::before{content:counter(s);position:absolute;right:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--ind);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
-.steps li::after{content:"";position:absolute;right:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.steps li{counter-increment:s;position:relative;padding:0 0 16px;padding-inline-start:46px}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--ind);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.steps li::after{content:"";position:absolute;inset-inline-start:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
 .steps li:last-child::after{display:none}
 .steps b{display:block}
 .steps span{color:var(--mut);font-size:15px}
@@ -76,10 +78,10 @@ fieldset[hidden]{display:none}
 .note{font-size:13.5px;color:var(--mut);margin-top:14px}
 .path{background:var(--soft)}
 .stations{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:32px;list-style:none;padding:0}
-.stations li{position:relative;padding:58px 10px 0 14px}
+.stations li{position:relative;padding:58px 0 0;padding-inline:10px 14px}
 .stations li::before{content:"";position:absolute;top:22px;right:0;left:0;height:4px;background:var(--ind)}
-.stations li:last-child::before{background:linear-gradient(to left,var(--ind),var(--go))}
-.stations i{position:absolute;top:10px;right:6px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:4px solid var(--ind)}
+.stations li:last-child::before{background:linear-gradient(to var(--end),var(--ind),var(--go))}
+.stations i{position:absolute;top:10px;inset-inline-start:6px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:4px solid var(--ind)}
 .stations li:last-child i{border-color:var(--go);background:var(--go)}
 .stations b{display:block;font-size:17px}
 .stations span{font-size:14.5px;color:var(--mut);display:block;margin-top:4px}
@@ -103,17 +105,56 @@ details p{padding-bottom:16px;color:var(--mut)}
 footer{background:var(--deep);color:#cfcdfa;font-size:14px}
 footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 footer b{color:#fff}
+.est{margin-top:18px;background:var(--bg);border-radius:12px;padding:14px 16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.est b{font-family:"Reem Kufi";font-size:clamp(22px,2.4vw,28px);white-space:nowrap}
+.est small{display:block;color:var(--mut);font-size:13.5px}
+.req{background:var(--soft)}
+.pk{background:var(--ind);color:#fff;border-radius:16px;padding:clamp(18px,2.4vw,26px)}
+.pk small{color:#dcdbfb;font-size:14px}
+.pk h3{font-size:clamp(22px,2.4vw,28px);margin-top:4px}
+.pk b{display:block;font-family:"Reem Kufi";font-size:clamp(28px,3.4vw,40px);margin-top:6px;white-space:nowrap}
+.pk .fp{display:inline-block;background:#fff;color:var(--deep);font-weight:700;font-size:14px;border-radius:999px;padding:3px 12px;margin-top:6px}
+.pk .fp:empty{display:none}
+.pk p{color:#dcdbfb;margin-top:10px;font-size:15px}
+.pk ul{margin:10px 0 0;padding-inline-start:20px}
+.terms{margin:16px 0 0;padding-inline-start:20px;color:var(--mut);font-size:15px;display:grid;gap:4px}
+.pkt{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.pkt th,.pkt td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line)}
+.pkt td+td,.pkt th+th{white-space:nowrap}
+.pkt tr.on td{font-weight:700;color:light-dark(#2b2d8e,#b9b8ff)}
+
+.reqg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:26px;align-items:start}
+.sum{margin-top:14px;background:var(--ind);color:#fff;border-radius:14px;padding:16px 18px}
+.sum b{font-family:"Reem Kufi";font-size:clamp(26px,3vw,34px);display:block;white-space:nowrap}
+.sum del{display:block;color:#cfcdfa;font-size:15px;white-space:nowrap}
+.sum del:empty{display:none}
+.deal{display:inline-block;background:#fff;color:var(--deep);font-weight:700;font-size:14px;border-radius:999px;padding:3px 12px;margin-bottom:6px}
+.sum small{display:block;color:#dcdbfb;font-size:13.5px}
+.fields{display:grid;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,26px)}
+.fields .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fields label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.fields input[type=text],.fields input[type=email],.fields input[type=tel],.fields textarea{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px}
+.fields textarea{min-height:110px;resize:vertical}
+.fields input:focus-visible,.fields textarea:focus-visible{outline:3px solid var(--go);outline-offset:1px}
+.fields .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.fields .ck input{width:20px;height:20px;margin-top:4px;accent-color:var(--ind);flex:none}
+.hp{position:absolute;left:-9999px}
+.msg{border-radius:10px;padding:12px 14px;font-size:15px}
+.msg.ok{background:color-mix(in srgb,var(--go) 16%,var(--bg))}
+.msg.err{background:color-mix(in srgb,var(--warn) 14%,var(--bg))}
+.msg[hidden]{display:none}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
-@media(max-width:900px){.hero .top,.tri,.phil .wrap,.limits{grid-template-columns:minmax(0,1fr)}.res{position:static}.stations{grid-template-columns:minmax(0,1fr)}.stations li{padding:0 48px 18px 0}.stations li::before{top:0;bottom:0;right:14px;left:auto;width:4px;height:auto}.stations li:last-child::before{background:linear-gradient(var(--ind),var(--go))}.stations i{top:0;right:2px}}
-@media(max-width:600px){nav ul{display:none}.offer{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hero .top,.tri,.phil .wrap,.limits,.reqg{grid-template-columns:minmax(0,1fr)}.res{position:static}.stations{grid-template-columns:minmax(0,1fr)}.stations li{padding:0 0 18px;padding-inline-start:48px}.stations li::before{top:0;bottom:0;inset-inline-start:14px;inset-inline-end:auto;width:4px;height:auto}.stations li:last-child::before{background:linear-gradient(var(--ind),var(--go))}.stations i{top:0;inset-inline-start:2px}}
+@media(max-width:600px){nav ul{display:none}.offer,.fields .two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#rider{display:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#fff" stroke-width="3"/><path d="M8 30C14 26 26 24 24 16c-1.5-5-8-3.5-7 1 1.2 5 10 6 20 1" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>كبوة</a>
-  <ul><li><a href="#check">افحص حالتك</a></li><li><a href="#path">مسار الإقفال</a></li><li><a href="#what">ماذا نقدّم</a></li><li><a href="#why">فلسفتنا</a></li><li><a href="#faq">أسئلة</a></li></ul>
+  <ul><li><a href="#check">افحص حالتك</a></li><li><a href="#request">اطلب دعمنا</a></li><li><a href="#path">مسار الإقفال</a></li><li><a href="#what">ماذا نقدّم</a></li><li><a href="#why">فلسفتنا</a></li><li><a href="#faq">أسئلة</a></li></ul>
+  <a class="lang" href="en.html" lang="en" hreflang="en">English</a>
   <a class="btn w" href="#check">ابدأ الفحص</a>
 </div></nav>
 
@@ -121,7 +162,7 @@ footer b{color:#fff}
   <div class="wrap top">
     <div>
       <h1>أقفل شركتك بخطوات واضحة، واخرج منها مرفوع الرأس</h1>
-      <p class="lead">كبوة منصة رقمية ترتّب لك التخارج والتصفية الاختيارية وإقفال الشركة: تفرز حالتك من البداية، وتحوّلها إلى قائمة مهام ومستندات، وتتابع معك حتى شطب السجل.</p>
+      <p class="lead">كبوة منصة سعودية للمنشآت المسجّلة في المملكة، ترتّب لك التخارج والتصفية الاختيارية وإقفال الشركة: تفرز حالتك من البداية، وتحوّلها إلى قائمة مهام ومستندات، وتتابع معك حتى شطب السجل.</p>
       <div class="acts"><a class="btn w" href="#check">افحص حالة شركتك في دقيقتين</a><a class="btn o" href="#path">كيف يعمل المسار</a></div>
     </div>
     <blockquote class="quote" style="margin:0">الجوادُ يبقى جواداً وإن كبا
@@ -144,11 +185,11 @@ footer b{color:#fff}
     <circle id="rider" r="7" fill="#fff"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#rp"/></animateMotion></circle>
   </svg>
 </header>
-<div class="preview">معاينة أولية خاصة: النصوص والخطوات إرشادية عامة ولم تُراجَع بعد من مختص نظامي.</div>
+<div class="preview">مخصّصة للشركات والمؤسسات وفروع الشركات الأجنبية المسجّلة في المملكة العربية السعودية، وفق الأنظمة السعودية.</div>
 
 <section class="band" id="check"><div class="wrap">
   <h2>افحص حالة شركتك</h2>
-  <p class="sub">سبعة أسئلة قصيرة. النتيجة تتحدّث مع كل إجابة، وتعطيك المسار الأقرب لحالتك وأول خطواته. لا يُرسل شيء من إجاباتك إلى أي جهة.</p>
+  <p class="sub">سبعة أسئلة قصيرة. النتيجة تتحدّث مع كل إجابة، وتعطيك المسار الأقرب لحالتك وأول خطواته. لا يُرسل شيء من إجاباتك إلا إذا طلبت دعمنا.</p>
   <div class="tri">
     <form id="f" onsubmit="return false">
       <fieldset><legend>ما الذي تريده؟</legend><div class="opts" data-q="goal"></div></fieldset>
@@ -166,9 +207,50 @@ footer b{color:#fff}
       <p class="why" id="r-why"></p>
       <ul class="flags" id="r-flags"></ul>
       <ol class="steps" id="r-steps"></ol>
-      <div class="bar"><button class="btn i" type="button" id="copy">انسخ الملخّص</button></div>
+      <div class="est"><div><small>سعر باقة كبوة التقريبي لهذا المسار</small><b id="r-est"></b></div><a class="btn i" href="#request">اطلب دعمنا</a></div>
+      <div class="bar"><button class="btn o" type="button" id="copy">انسخ الملخّص</button></div>
       <p class="note">هذه نتيجة إرشادية من برنامج، وليست رأياً قانونياً أو محاسبياً. القرار النهائي يُبنى مع محامٍ ومحاسب مرخّصين.</p>
     </aside>
+  </div>
+</div></section>
+
+<section class="band req" id="request"><div class="wrap">
+  <h2>أرسل طلبك إذا أردت دعمنا</h2>
+  <p class="sub">نقترح لك باقة بسعر ثابت بحسب نتيجة الفحص، وتصلنا النتيجة مع طلبك. نردّ عليك خلال يومي عمل بتأكيد النطاق والسعر قبل أي التزام.</p>
+  <div class="reqg">
+    <div>
+      <div class="pk">
+        <small>الباقة المناسبة لحالتك</small>
+        <h3 id="k-name"></h3>
+        <b id="k-price"></b>
+        <span class="fp" id="k-fp"></span>
+        <p id="k-why"></p>
+        <ul id="k-inc"></ul>
+      </div>
+      <ul class="terms">
+        <li>جلسة التقييم 500 ر.س، وتُخصم من الباقة إذا أكملت معنا.</li>
+        <li>الدفع على ثلاث مراحل: 50% عند البدء، و40% عند تقديم طلب التصفية أو الشطب، و10% عند صدور الشطب.</li>
+        <li>سعر المؤسسين خصم 20% لأول 10 عملاء يتعاقدون قبل 31 مارس 2027.</li>
+        <li>الأسعار لا تشمل الرسوم الحكومية، ولا تشمل ضريبة القيمة المضافة، وتُضاف إن وُجدت.</li>
+      </ul>
+      <div class="scroll"><table class="pkt"><thead><tr><th>الباقة</th><th>السعر</th></tr></thead><tbody id="pk-all"></tbody></table></div>
+    </div>
+    <form class="fields" id="rf" novalidate>
+      <div class="two">
+        <label for="r-name">الاسم<input type="text" id="r-name" name="name" autocomplete="name" required></label>
+        <label for="r-co">اسم المنشأة<input type="text" id="r-co" name="company" autocomplete="organization"></label>
+      </div>
+      <div class="two">
+        <label for="r-phone">رقم الجوال<input type="tel" id="r-phone" name="phone" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx" required></label>
+        <label for="r-email">البريد الإلكتروني<input type="email" id="r-email" name="email" autocomplete="email" dir="ltr" required></label>
+      </div>
+      <fieldset style="padding:12px 14px"><legend>ماذا تريد منّا الآن؟</legend><div class="opts"><label><input type="radio" name="want" id="w-session" value="session" checked><span>جلسة تقييم أولاً</span></label><label><input type="radio" name="want" id="w-pkg" value="pkg"><span>الباقة المقترحة كاملة</span></label><label><input type="radio" name="want" id="w-ask" value="ask"><span>استفسار فقط</span></label></div></fieldset>
+      <label for="r-msg">ما الذي تحتاجه تحديداً؟<textarea id="r-msg" name="message" placeholder="مثال: نريد إقفال الشركة قبل نهاية السنة المالية، ولدينا ثلاثة موظفين وعقد إيجار ينتهي في مارس."></textarea></label>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="ck" for="r-ok"><input type="checkbox" id="r-ok" required><span>أوافق على أن تتواصل معي شركة قصد للتقنيات بخصوص هذا الطلب.</span></label>
+      <button class="btn i" type="submit" id="r-send">أرسل الطلب</button>
+      <p class="msg" id="r-out" hidden></p>
+    </form>
   </div>
 </div></section>
 
@@ -212,11 +294,13 @@ footer b{color:#fff}
 <section class="band" id="faq"><div class="wrap">
   <h2>أسئلة شائعة</h2>
   <div class="faq">
+    <details><summary>هل الخدمة للمنشآت خارج السعودية؟</summary><p>لا. كبوة مخصّصة للمنشآت المسجّلة في المملكة العربية السعودية، بما فيها فروع الشركات الأجنبية والشركات ذات الملكية الأجنبية، والإجراءات المعروضة مبنية على الأنظمة السعودية.</p></details>
     <details><summary>هل كبوة مكتب محاماة أو جهة تصفية؟</summary><p>لا. كبوة منتج برمجي من شركة قصد للتقنيات، يقدّم الإرشاد والتنظيم والمتابعة. الأعمال القانونية والمحاسبية وأعمال المصفّي يقوم بها مختصون مرخّصون تختارهم أنت.</p></details>
     <details><summary>ما الفرق بين التخارج والتصفية؟</summary><p>التخارج يعني خروج شريك أو أكثر مع استمرار الشركة، عبر نقل الحصص وتعديل عقد التأسيس. التصفية تعني إنهاء الشركة نفسها: بيع الأصول، وسداد الديون، وتوزيع ما يبقى، ثم شطب السجل.</p></details>
     <details><summary>ماذا لو كانت الديون أكبر من الأصول؟</summary><p>عندها قد لا تكون التصفية الاختيارية العادية هي المسار الصحيح، وتُدرس إجراءات نظام الإفلاس مثل التسوية الوقائية أو إعادة التنظيم المالي أو التصفية. تحيلك كبوة في هذه الحالة إلى مختص مرخّص قبل أي خطوة.</p></details>
     <details><summary>كم يستغرق إقفال الشركة؟</summary><p>يختلف بحسب حجم الالتزامات وعدد الجهات والموظفين ووجود قضايا. الفحص أعلاه يبيّن العوامل التي تطيل المدة في حالتك.</p></details>
-    <details><summary>هل تُحفظ إجاباتي؟</summary><p>في هذه المعاينة لا تغادر الإجابات متصفحك ولا تُرسل إلى أي جهة.</p></details>
+    <details><summary>كم تكلّف أتعاب المحامي والمحاسب والمصفّي؟</summary><p>باقة تصفية الشركة الصغيرة تشمل أتعاب المحامي الشريك. أما الأعمال الأخرى، مثل إعداد القوائم المالية أو أعمال المصفّي في الحالات الأكبر، فيقدّم المختص المرخّص عرضه بعد الاطلاع على حالتك، وتدفع له مباشرة.</p></details>
+    <details><summary>هل تُحفظ إجاباتي؟</summary><p>إجابات الفحص تبقى في متصفحك. لا يصلنا شيء منها إلا إذا أرسلت طلب الدعم بنفسك.</p></details>
   </div>
 </div></section>
 
@@ -226,7 +310,7 @@ footer b{color:#fff}
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <div><b>كبوة</b> (kabwah.com) منتج من <b>شركة قصد للتقنيات</b>، سجل تجاري 1009052478، ملهم.</div>
+  <div><b>كبوة</b> (kabwah.com) منتج من <b>شركة قصد للتقنيات</b>، سجل تجاري 1009052478، الرياض، المملكة العربية السعودية.</div>
   <div>كبوة لا تقدّم خدمات قانونية. المحتوى إرشادي عام.</div>
 </div></footer>
 <div id="toast" role="status"></div>
@@ -235,32 +319,39 @@ footer b{color:#fff}
 {
 const Q={
  goal:[["close","إقفال الكيان كلياً"],["exit","خروج شريك واستمرار الشركة"],["unsure","لم أقرر بعد"]],
- type:[["llc1","ذات مسؤولية محدودة بمالك واحد"],["llc","ذات مسؤولية محدودة بعدة شركاء"],["sjsc","مساهمة أو مساهمة مبسطة"],["sole","مؤسسة فردية"]],
+ type:[["llc1","ذات مسؤولية محدودة بمالك واحد"],["llc","ذات مسؤولية محدودة بعدة شركاء"],["sjsc","مساهمة أو مساهمة مبسطة"],["sole","مؤسسة فردية"],["branch","فرع شركة أجنبية"],["fllc","شركة بملكية أجنبية (ترخيص استثمار)"]],
  agree:[["all","نعم، بالإجماع"],["most","أغلبية فقط"],["no","يوجد خلاف"]],
  money:[["ok","الأصول تغطي الالتزامات"],["tight","متقاربة أو غير متأكد"],["neg","الالتزامات أكبر"]],
  staff:[["none","لا يوجد"],["sa","سعوديون فقط"],["mix","يشمل مقيمين"]],
- ops:[["stop","متوقف"],["run","ما زال يعمل"]],
+ ops:[["run","ما زال يعمل"],["stop","متوقف"],["never","لم يبدأ أصلاً"]],
  claims:[["no","لا"],["yes","نعم"]]
 };
 const def={goal:"close",type:"llc",agree:"all",money:"ok",staff:"sa",ops:"run",claims:"no"};
 let st=Object.assign({},def);
 const $=id=>document.getElementById(id);
-for(const box of document.querySelectorAll(".opts")){
+for(const box of document.querySelectorAll(".opts[data-q]")){
  const k=box.dataset.q;
  box.innerHTML=Q[k].map(([v,t])=>`<label><input type="radio" name="${k}" id="${k}-${v}" value="${v}"><span>${t}</span></label>`).join("");
 }
 const S=(b,s)=>({b,s});
+const NOAG=a=>["sole","llc1","branch"].includes(a.type);
 function plan(a){
  const flags=[],steps=[];let tag="مسار مقترح",risk=false,title,why;
- const solo=a.type==="sole"||a.type==="llc1";
+ const solo=NOAG(a);
  if(a.money==="neg"){
   title="مسار الإفلاس أولاً";risk=true;tag="يحتاج مختصاً قبل أي خطوة";
   why="عندما تزيد الالتزامات على الأصول، قد لا تكون التصفية الاختيارية العادية مناسبة. نظام الإفلاس يتيح إجراءات مثل التسوية الوقائية وإعادة التنظيم المالي والتصفية.";
   steps.push(S("أوقف تراكم الالتزامات","جمّد التعاقدات والمصروفات غير الضرورية فوراً."),S("أعدّ قائمة الدائنين والأصول","بالمبالغ والتواريخ والضمانات، مع محاسب."),S("استشر محامياً أو أمين إفلاس مرخّصاً","لاختيار الإجراء الأنسب قبل أي بيع أو سداد انتقائي."),S("ابدأ الإجراء المختار","وتتابع كبوة المهام والمستندات معك ومع المختص."));
- }else if(a.goal==="exit"&&a.type!=="sole"&&a.type!=="llc1"){
+ }else if(a.goal==="exit"&&!NOAG(a)){
   title="تخارج شريك مع استمرار الشركة";
   why="الشركة تستمر، وما يتغيّر هو ملكية الحصص. المسار أقصر من التصفية لكنه يحتاج اتفاقاً واضحاً على القيمة والشروط.";
   steps.push(S("اتفاق على قيمة الحصص وشروط الخروج","ويُستعان بمقيّم معتمد عند الحاجة."),S("عقد نقل الحصص أو الأسهم","يُصاغ ويُراجع مع محامٍ."),S("تعديل عقد التأسيس أو النظام الأساس","وقيد التعديل عبر المركز السعودي للأعمال."),S("تحديث المفوّضين والجهات","البنك، وهيئة الزكاة والضريبة والجمارك، والتأمينات، والعقود القائمة."));
+ }else if(a.type==="branch"){
+  title="إقفال فرع شركة أجنبية";
+  why="الفرع جزء من الشركة الأم، فيبدأ الإقفال بقرارها، ثم تُصفّى التزامات الفرع في المملكة ويُلغى ترخيص الاستثمار وسجل الفرع.";
+  steps.push(S("قرار الشركة الأم بإقفال الفرع","موثّقاً ومصدّقاً ومترجماً إلى العربية، مع تفويض ممثل في المملكة."),S("قيد التصفية وإشعار الدائنين","عبر المركز السعودي للأعمال، وتعيين المصفّي."),S("جرد أصول الفرع والتزاماته","وإعداد القائمة الافتتاحية للتصفية مع محاسب."));
+  if(a.staff!=="none")steps.push(S("تسوية مستحقات الموظفين","وإقفال ملفاتهم في التأمينات وقوى"+(a.staff==="mix"?" ومنصة مقيم.":".")));
+  steps.push(S("الإقرارات الختامية","لدى هيئة الزكاة والضريبة والجمارك، بما فيها ضريبة الدخل والاستقطاع."),S("إلغاء ترخيص الاستثمار وشطب السجل","لدى وزارة الاستثمار والمركز السعودي للأعمال، ثم إقفال الحساب البنكي."));
  }else if(a.type==="sole"){
   title="شطب مؤسسة فردية";
   why="المؤسسة الفردية لا تحتاج قرار شركاء ولا مصفّياً، لكن صاحبها مسؤول شخصياً عن التزاماتها، فتُسوّى كلها قبل الشطب.";
@@ -277,15 +368,70 @@ function plan(a){
  if(!solo&&a.agree==="no"){flags.push("خلاف الشركاء يوقف المسار: وثّق نقاط الخلاف، واطلب وساطة أو استشارة محامٍ قبل أي قرار.");risk=true}
  if(!solo&&a.agree==="most")flags.push("الأغلبية قد لا تكفي: راجع النسبة المطلوبة للحل أو التعديل في عقد التأسيس.");
  if(a.claims==="yes"){flags.push("القضايا والمطالبات القائمة تؤخّر الشطب عادةً: احصرها مع محامٍ من الآن.");risk=true}
- if(a.ops==="run"&&a.goal!=="exit")flags.push("النشاط قائم: أوقف التعاقدات الجديدة، وراجع شروط إنهاء الإيجار والعقود والاشتراكات.");
+ if(a.ops==="run"&&a.goal!=="exit"&&a.money!=="neg")flags.push("النشاط قائم: أوقف التعاقدات الجديدة، وراجع شروط إنهاء الإيجار والعقود والاشتراكات.");
  if(a.staff==="mix"&&a.money==="neg")flags.push("لديك عمالة مقيمة: ترتيب أوضاعهم النظامية جزء من أي مسار.");
+ if(a.type==="fllc")flags.push("ملكية أجنبية: يلزم إلغاء ترخيص وزارة الاستثمار، وقد تحتاج قرارات الشركاء الأجانب إلى توثيق وتصديق وترجمة.");
+ if(a.type==="branch"&&a.goal==="exit")flags.push("الفرع لا شركاء فيه، فالخروج يعني إقفال الفرع. عرضنا مسار الإقفال.");
  if(a.type==="sole"&&a.goal==="exit")flags.push("المؤسسة الفردية ليس فيها شركاء، لذا عرضنا مسار الشطب.");
  if(a.type==="llc1"&&a.goal==="exit")flags.push("الشركة بمالك واحد: خروجه يعني بيع الشركة أو إقفالها. عرضنا مسار الإقفال.");
  return {tag:risk?"انتبه قبل البدء":tag,risk,title,why,flags,steps};
 }
+const SESSION=500,FOUNDERS=.2,FSEATS=10,FUNTIL="31 مارس 2027";
+const PK={
+ sole:{n:"شطب مؤسسة فردية",lo:1500,hi:2500,inc:["ملف المسار وقائمة المستندات","متابعة الإقرارات الختامية وإلغاء التراخيص","متابعة طلب الشطب حتى صدوره"]},
+ never:{n:"إقفال شركة لم تبدأ نشاطها",lo:3500,hi:5000,inc:["قرار الحل ومسودات النماذج","متابعة القيد والإعلان مع المركز السعودي للأعمال","الإقرارات الختامية والشطب"]},
+ small:{n:"تصفية شركة صغيرة قادرة على السداد",lo:9000,hi:12000,inc:["أتعاب المحامي الشريك لقرار الحل ومراجعة المستندات","ملف المسار ومتابعة الإجراءات حتى الشطب","تنسيق إقفال ملفات الموظفين والإقرارات الختامية مع المحاسب"]},
+ custom:{n:"عرض خاص بعد التقييم",lo:0,hi:0,inc:["جلسة تقييم تحدد النطاق والمختصين اللازمين","عرض مكتوب بسعر ثابت قبل أي التزام"]}
+};
+const PATHK=a=>a.money==="neg"?"bk":a.type==="sole"?"sole":a.type==="branch"?"liq":(a.goal==="exit"&&a.type!=="llc1")?"exit":"liq";
+function pkg(a){
+ const k=PATHK(a),solo=NOAG(a);
+ if(k==="sole")return a.claims==="yes"?"custom":"sole";
+ if(k!=="liq")return "custom";
+ if(a.claims==="yes"||(!solo&&a.agree==="no")||a.staff==="mix"||["sjsc","branch","fllc"].includes(a.type))return "custom";
+ return a.ops==="never"&&a.staff==="none"?"never":"small";
+}
+const AL={goal:"الهدف",type:"الكيان",agree:"اتفاق الشركاء",money:"الوضع المالي",staff:"الموظفون",ops:"النشاط",claims:"قضايا قائمة"};
+const fmt=(n,s=500)=>(Math.round(n/s)*s).toLocaleString("en-US");
+const rng=(lo,hi,m=1,s=500)=>fmt(lo*m,s)+" إلى "+fmt(hi*m,s)+" ر.س";
+const WHY={custom:{bk:"حالات تعثّر السداد تحتاج أولاً تقييماً مع مختص مرخّص.",exit:"التخارج يختلف باختلاف قيمة الحصص وعدد الشركاء.",liq:"وجود خلاف أو قضايا أو عمالة مقيمة، أو كون المنشأة شركة مساهمة أو ذات ملكية أجنبية، يحتاج دراسة قبل تحديد السعر.",sole:"وجود قضايا قائمة يحتاج دراسة قبل تحديد السعر."}};
+function services(){
+ const id=pkg(st),P=PK[id];
+ $("r-est").textContent=P.lo?rng(P.lo,P.hi):"يُحدَّد بعد التقييم";
+ $("k-name").textContent=P.n;
+ $("k-price").textContent=P.lo?rng(P.lo,P.hi):"سعر ثابت بعد جلسة التقييم";
+ $("k-why").textContent=id==="custom"?WHY.custom[PATHK(st)]:"باقة بسعر ثابت يُحدَّد داخل هذا النطاق بعد جلسة التقييم.";
+ $("k-inc").innerHTML=P.inc.map(x=>`<li>${x}</li>`).join("");
+ $("k-fp").textContent=P.lo?"سعر المؤسسين لأول "+FSEATS+" عملاء: "+rng(P.lo,P.hi,1-FOUNDERS,100):"";
+ $("pk-all").innerHTML=["sole","never","small","custom"].map(k=>`<tr${k===id?' class="on"':""}><td>${PK[k].n}</td><td>${PK[k].lo?rng(PK[k].lo,PK[k].hi):"بعد التقييم"}</td></tr>`).join("");
+}
+const ENDPOINT="https://formsubmit.co/ajax/ama@qasd.sa";
+$("rf").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const out=$("r-out"),f=e.target,v=id=>$(id).value.trim();
+ const show=(t,ok)=>{out.hidden=false;out.className="msg "+(ok?"ok":"err");out.textContent=t};
+ if(!v("r-name")||!v("r-phone")||!/^\S+@\S+\.\S+$/.test(v("r-email"))){show("فضلاً اكتب الاسم ورقم الجوال وبريداً صحيحاً.");return}
+ if(!$("r-ok").checked){show("فضلاً وافق على التواصل معك حتى نتمكن من الرد.");return}
+ if(f.querySelector("[name=_honey]").value)return;
+ const p=last,want=document.querySelector("[name=want]:checked"),P=PK[pkg(st)];
+ const data={_subject:"طلب دعم جديد من كبوة: "+p.title,_template:"table",_captcha:"false",
+  "الاسم":v("r-name"),"المنشأة":v("r-co")||"-","الجوال":v("r-phone"),"البريد":v("r-email"),_replyto:v("r-email"),
+  "الطلب":v("r-msg")||"-","المسار المقترح":p.title,"المطلوب الآن":want?want.parentElement.textContent.trim():"-","الباقة المقترحة":P.n,"السعر التقريبي":$("k-price").textContent,
+  "إجابات الفحص":Object.keys(AL).filter(k=>k!=="agree"||!NOAG(st)).map(k=>AL[k]+": "+Q[k].find(x=>x[0]===st[k])[1]).join(" | "),
+  "تنبيهات":p.flags.join(" | ")||"-"};
+ $("r-send").disabled=true;$("r-send").textContent="جارٍ الإرسال…";
+ try{
+  const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.success==="false"||j.success===false)throw new Error(j.message||r.status);
+  show("وصلنا طلبك، شكراً لك. سنتواصل معك خلال يومي عمل.",true);f.reset();
+ }catch(err){
+  show("تعذّر الإرسال الآن. راسلنا مباشرة على ama@qasd.sa وانسخ الملخّص من نتيجة الفحص في رسالتك.");
+ }finally{$("r-send").disabled=false;$("r-send").textContent="أرسل الطلب"}
+});
 let last;
 function render(){
- const solo=st.type==="sole"||st.type==="llc1";
+ const solo=NOAG(st);
  $("fs-agree").hidden=solo;
  for(const k in Q)for(const [v] of Q[k]){const el=$(k+"-"+v);if(el)el.checked=st[k]===v}
  const p=last=plan(st);
@@ -293,6 +439,7 @@ function render(){
  $("r-title").textContent=p.title;$("r-why").textContent=p.why;
  $("r-flags").innerHTML=p.flags.map(f=>`<li>${f}</li>`).join("");
  $("r-steps").innerHTML=p.steps.map(x=>`<li><b>${x.b}</b><span>${x.s}</span></li>`).join("");
+ services();
  try{localStorage.setItem("kabwah-triage",JSON.stringify(st))}catch(e){}
 }
 try{const s=JSON.parse(localStorage.getItem("kabwah-triage")||"null");if(s)st=Object.assign({},def,s)}catch(e){}
