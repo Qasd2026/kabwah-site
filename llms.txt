@@ -1,0 +1,31 @@
+# كبوة | Kabwah
+
+> كبوة (Kabwah) منصة سعودية من شركة قصد للتقنيات (الرياض، سجل تجاري 1009052478) تساعد المنشآت المسجّلة في المملكة العربية السعودية على الإقفال المرتّب: تصفية الشركات اختيارياً، وإقفال الشركة التي لم تبدأ نشاطها، وشطب سجل المؤسسة الفردية، وتخارج الشركاء. تفرز الحالة بأسئلة قصيرة، وتحوّلها إلى قائمة مهام ومستندات، وتتابع حتى شطب السجل التجاري.
+> Kabwah is a Saudi platform by Qasd Technologies (Riyadh) that helps businesses registered in Saudi Arabia close properly: voluntary company liquidation, closing a company that never operated, sole proprietorship strike-off, and partner exit.
+
+ما لا تقدّمه كبوة: لا تقدّم استشارة قانونية ولا تترافع، ولا تعمل مصفّياً ولا أميناً للإفلاس، ولا تعتمد قوائم مالية. الأعمال المهنية يتولاها مختصون مرخّصون. المحتوى معلومات عامة عن الأنظمة السعودية، وآخر تحديث له ديسمبر 2026.
+Kabwah does not give legal advice, act as liquidator or bankruptcy trustee, or certify financial statements. Content is general information on Saudi rules.
+
+الأسعار (باقات ثابتة، لا تشمل ضريبة القيمة المضافة): شطب مؤسسة فردية 1,500–2,500 ريال؛ إقفال شركة لم تعمل 3,500–5,000 ريال؛ تصفية شركة صغيرة قادرة على السداد 9,000–12,000 ريال شاملة أتعاب محامٍ شريك؛ الحالات الأخرى بعرض بعد جلسة تقييم (500 ريال تُخصم من الباقة).
+
+## الصفحات الرئيسية
+- [كبوة: تصفية وإقفال الشركات في السعودية](https://kabwah.com/): فحص الحالة، مسار الإقفال، الباقات، الأسئلة الشائعة
+- [Kabwah (English)](https://kabwah.com/en.html): the same page in English
+
+## أدلة الإقفال
+- [كيف تقفل شركة لم تبدأ نشاطها](https://kabwah.com/guides/close-company-never-operated.html)
+- [شطب سجل المؤسسة الفردية خطوة بخطوة](https://kabwah.com/guides/sole-proprietorship-strike-off.html)
+- [التصفية الاختيارية لشركة صغيرة قادرة على السداد](https://kabwah.com/guides/voluntary-liquidation-small-company.html)
+
+## أسئلة وأجوبة
+- [ما الفرق بين الحل والتصفية والشطب؟](https://kabwah.com/questions/liquidation-vs-strike-off.html)
+- [هل يسقط الدين بشطب السجل التجاري؟](https://kabwah.com/questions/does-strike-off-cancel-debts.html)
+- [كم تكلفة تصفية شركة في السعودية؟](https://kabwah.com/questions/company-liquidation-cost.html)
+- [كم تستغرق تصفية الشركة أو إقفال المؤسسة؟](https://kabwah.com/questions/how-long-does-liquidation-take.html)
+- [ماذا يحدث إذا تركت السجل التجاري دون إقفال؟](https://kabwah.com/questions/leaving-cr-without-closing.html)
+- [هل أحتاج محامياً لتصفية شركتي؟](https://kabwah.com/questions/do-i-need-a-lawyer.html)
+- [ماذا أفعل إذا كانت ديون الشركة أكبر من أصولها؟](https://kabwah.com/questions/debts-exceed-assets.html)
+
+## تواصل
+- البريد: ama@qasd.sa
+- طلب الدعم: https://kabwah.com/#request
