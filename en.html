@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_SA">
 <meta name="twitter:card" content="summary_large_image">
 <!-- GSC: ضع وسم التحقق من Google Search Console هنا إن اخترت طريقة HTML tag -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://kabwah.com/#org", "name": "كبوة | Kabwah", "alternateName": "Kabwah", "url": "https://kabwah.com/", "logo": "https://kabwah.com/og-image.png", "email": "ama@qasd.sa", "parentOrganization": {"@type": "Organization", "name": "شركة قصد للتقنيات", "alternateName": "Qasd Technologies"}, "address": {"@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA"}, "areaServed": {"@type": "Country", "name": "Saudi Arabia"}}, {"@type": "WebSite", "@id": "https://kabwah.com/#site", "url": "https://kabwah.com/", "name": "كبوة | Kabwah", "inLanguage": ["ar", "en"], "publisher": {"@id": "https://kabwah.com/#org"}}, {"@type": "Service", "name": "Company liquidation and closure in Saudi Arabia", "serviceType": "Business closure coordination", "provider": {"@id": "https://kabwah.com/#org"}, "areaServed": {"@type": "Country", "name": "Saudi Arabia"}, "inLanguage": "en"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://kabwah.com/#org", "name": "كبوة | Kabwah", "alternateName": "Kabwah", "url": "https://kabwah.com/", "logo": "https://kabwah.com/og-image.png", "email": "hello@kabwah.com", "parentOrganization": {"@type": "Organization", "name": "شركة قصد للتقنيات", "alternateName": "Qasd Technologies"}, "address": {"@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA"}, "areaServed": {"@type": "Country", "name": "Saudi Arabia"}}, {"@type": "WebSite", "@id": "https://kabwah.com/#site", "url": "https://kabwah.com/", "name": "كبوة | Kabwah", "inLanguage": ["ar", "en"], "publisher": {"@id": "https://kabwah.com/#org"}}, {"@type": "Service", "name": "Company liquidation and closure in Saudi Arabia", "serviceType": "Business closure coordination", "provider": {"@id": "https://kabwah.com/#org"}, "areaServed": {"@type": "Country", "name": "Saudi Arabia"}, "inLanguage": "en"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap">
 <style>
@@ -330,6 +330,7 @@ footer b{color:#fff}
 
 <footer class="band"><div class="wrap">
   <div><b>Kabwah</b> (kabwah.com) is a product of <b>Qasd Technologies</b>, CR 1009052478, Riyadh, Kingdom of Saudi Arabia.</div>
+  <div>Contact: <a href="mailto:hello@kabwah.com" style="color:inherit">hello@kabwah.com</a></div>
   <div>Kabwah does not provide legal services. Content is general guidance.</div>
 </div></footer>
 <div id="toast" role="status"></div>
@@ -452,7 +453,7 @@ $("rf").addEventListener("submit",async e=>{
   if(!r.ok||j.success==="false"||j.success===false)throw new Error(j.message||r.status);
   location.href="thanks-en.html";return;
  }catch(err){
-  try{postNative(data);return}catch(e2){show("We could not send it right now. Please email ama@qasd.sa directly and paste the summary from your result.")}
+  try{postNative(data);return}catch(e2){show("We could not send it right now. Please email hello@kabwah.com directly and paste the summary from your result.")}
  }finally{$("r-send").disabled=false;$("r-send").textContent="Send request"}
 });
 let last;

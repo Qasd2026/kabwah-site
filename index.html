@@ -21,7 +21,7 @@
 <meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <!-- GSC: ضع وسم التحقق من Google Search Console هنا إن اخترت طريقة HTML tag -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://kabwah.com/#org", "name": "كبوة | Kabwah", "alternateName": "Kabwah", "url": "https://kabwah.com/", "logo": "https://kabwah.com/og-image.png", "email": "ama@qasd.sa", "parentOrganization": {"@type": "Organization", "name": "شركة قصد للتقنيات", "alternateName": "Qasd Technologies"}, "address": {"@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA"}, "areaServed": {"@type": "Country", "name": "Saudi Arabia"}}, {"@type": "WebSite", "@id": "https://kabwah.com/#site", "url": "https://kabwah.com/", "name": "كبوة | Kabwah", "inLanguage": ["ar", "en"], "publisher": {"@id": "https://kabwah.com/#org"}}, {"@type": "Service", "name": "تصفية الشركات وإقفال المنشآت وشطب السجل التجاري", "serviceType": "تنظيم ومتابعة إجراءات إقفال المنشآت", "provider": {"@id": "https://kabwah.com/#org"}, "areaServed": {"@type": "Country", "name": "Saudi Arabia"}, "inLanguage": "ar"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://kabwah.com/#org", "name": "كبوة | Kabwah", "alternateName": "Kabwah", "url": "https://kabwah.com/", "logo": "https://kabwah.com/og-image.png", "email": "hello@kabwah.com", "parentOrganization": {"@type": "Organization", "name": "شركة قصد للتقنيات", "alternateName": "Qasd Technologies"}, "address": {"@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA"}, "areaServed": {"@type": "Country", "name": "Saudi Arabia"}}, {"@type": "WebSite", "@id": "https://kabwah.com/#site", "url": "https://kabwah.com/", "name": "كبوة | Kabwah", "inLanguage": ["ar", "en"], "publisher": {"@id": "https://kabwah.com/#org"}}, {"@type": "Service", "name": "تصفية الشركات وإقفال المنشآت وشطب السجل التجاري", "serviceType": "تنظيم ومتابعة إجراءات إقفال المنشآت", "provider": {"@id": "https://kabwah.com/#org"}, "areaServed": {"@type": "Country", "name": "Saudi Arabia"}, "inLanguage": "ar"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
@@ -330,6 +330,7 @@ footer b{color:#fff}
 
 <footer class="band"><div class="wrap">
   <div><b>كبوة</b> (kabwah.com) منتج من <b>شركة قصد للتقنيات</b>، سجل تجاري 1009052478، الرياض، المملكة العربية السعودية.</div>
+  <div>تواصل معنا: <a href="mailto:hello@kabwah.com" dir="ltr" style="color:inherit">hello@kabwah.com</a></div>
   <div>كبوة لا تقدّم خدمات قانونية. المحتوى إرشادي عام.</div>
 </div></footer>
 <div id="toast" role="status"></div>
@@ -452,7 +453,7 @@ $("rf").addEventListener("submit",async e=>{
   if(!r.ok||j.success==="false"||j.success===false)throw new Error(j.message||r.status);
   location.href="thanks.html";return;
  }catch(err){
-  try{postNative(data);return}catch(e2){show("تعذّر الإرسال الآن. راسلنا مباشرة على ama@qasd.sa وانسخ الملخّص من نتيجة الفحص في رسالتك.")}
+  try{postNative(data);return}catch(e2){show("تعذّر الإرسال الآن. راسلنا مباشرة على hello@kabwah.com وانسخ الملخّص من نتيجة الفحص في رسالتك.")}
  }finally{$("r-send").disabled=false;$("r-send").textContent="أرسل الطلب"}
 });
 let last;
