@@ -426,12 +426,23 @@ function services(){
  $("pk-all").innerHTML=["sole","never","small","custom"].map(k=>`<tr${k===id?' class="on"':""}><td>${PK[k].n}</td><td>${PK[k].lo?rng(PK[k].lo,PK[k].hi):"بعد التقييم"}</td></tr>`).join("");
 }
 const SRC=(()=>{try{let s=sessionStorage.getItem("kb-src");if(!s){const u=new URLSearchParams(location.search),r=document.referrer;s=[u.get("utm_source"),u.get("utm_medium"),u.get("utm_campaign")].filter(Boolean).join("/")||(r?(new URL(r).host===location.host?"internal "+new URL(r).pathname:new URL(r).host):"direct");sessionStorage.setItem("kb-src",s)}return s}catch(e){return "-"}})();
-const ENDPOINT="https://formsubmit.co/ajax/ama@qasd.sa",NATIVE="https://formsubmit.co/ama@qasd.sa";
-function postNative(data){
- const fm=document.createElement("form");fm.method="POST";fm.action=NATIVE;fm.acceptCharset="UTF-8";fm.style.display="none";
- const d=Object.assign({},data,{_next:location.origin+"/thanks.html"});
- for(const k in d){const i=document.createElement("input");i.type="hidden";i.name=k;i.value=d[k];fm.appendChild(i)}
- document.body.appendChild(fm);fm.submit();
+const ENDPOINT="https://formsubmit.co/ajax/ama@qasd.sa",BACKUP_KEY="";/* BACKUP_KEY: Web3Forms access key (optional second backend) */
+async function tryPost(url,body,ms){
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+ try{const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body),signal:c.signal});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.success==="false"||j.success===false)throw new Error(j.message||r.status);return true}
+ finally{clearTimeout(t)}
+}
+async function sendLead(data){
+ for(let i=0;i<2;i++){try{return await tryPost(ENDPOINT,data,12000)}catch(e){if(i===0)await new Promise(r=>setTimeout(r,1500))}}
+ if(BACKUP_KEY){try{const b={access_key:BACKUP_KEY,subject:data._subject,replyto:data._replyto,from_name:"Kabwah"};for(const k in data)if(k[0]!=="_")b[k]=data[k];return await tryPost("https://api.web3forms.com/submit",b,12000)}catch(e){}}
+ return false;
+}
+function mailFallback(data){
+ const lines=[];for(const k in data)if(k[0]!=="_")lines.push(k+": "+data[k]);
+ let body=lines.join("\n");if(body.length>1800)body=body.slice(0,1800)+"…";
+ return "mailto:hello@kabwah.com?subject="+encodeURIComponent(data._subject)+"&body="+encodeURIComponent(body);
 }
 $("rf").addEventListener("submit",async e=>{
  e.preventDefault();
@@ -448,12 +459,10 @@ $("rf").addEventListener("submit",async e=>{
   "المصدر":SRC,"تنبيهات":p.flags.join(" | ")||"-"};
  $("r-send").disabled=true;$("r-send").textContent="جارٍ الإرسال…";
  try{
-  const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok||j.success==="false"||j.success===false)throw new Error(j.message||r.status);
-  location.href="thanks.html";return;
- }catch(err){
-  try{postNative(data);return}catch(e2){show("تعذّر الإرسال الآن. راسلنا مباشرة على hello@kabwah.com وانسخ الملخّص من نتيجة الفحص في رسالتك.")}
+  if(await sendLead(data)){location.href="thanks.html";return}
+  out.hidden=false;out.className="msg err";out.textContent="تعذّر الإرسال الآن بسبب عطل مؤقت لدى خدمة النماذج، ولم يُفقد شيء مما كتبته. اضغط الزر أدناه لإرسال طلبك بالبريد إلى hello@kabwah.com وسيُعبّأ تلقائياً.";
+  const a=document.createElement("a");a.className="btn i";a.style.cssText="display:inline-block;margin-top:10px";a.href=mailFallback(data);a.textContent="أرسل الطلب بالبريد";
+  out.appendChild(document.createElement("br"));out.appendChild(a);
  }finally{$("r-send").disabled=false;$("r-send").textContent="أرسل الطلب"}
 });
 let last;
