@@ -26,6 +26,9 @@ Kabwah does not give legal advice, act as liquidator or bankruptcy trustee, or c
 - [هل أحتاج محامياً لتصفية شركتي؟](https://kabwah.com/questions/do-i-need-a-lawyer.html)
 - [ماذا أفعل إذا كانت ديون الشركة أكبر من أصولها؟](https://kabwah.com/questions/debts-exceed-assets.html)
 
+## أدوات
+- [حاسبة كلفة السجل التجاري النائم](https://kabwah.com/calculator/): تقدّر ما يكلّفه إبقاء سجل متوقف مفتوحاً سنوياً (رسوم التأكيد السنوي، المحاسب، التأمينات، المقابل المالي) وتقارنه بكلفة الإقفال. English: https://kabwah.com/calculator/en.html
+
 ## تواصل
 - البريد: hello@kabwah.com
 - طلب الدعم: https://kabwah.com/#request
