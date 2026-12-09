@@ -36,7 +36,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.25;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"IBM Plex Sans Arabic",sans-serif;line-height:1.25;margin:0;text-wrap:balance}
 h2{font-size:clamp(28px,3.4vw,40px)}
 h3{font-size:20px}
 p{margin:0}
@@ -62,7 +62,7 @@ nav ul a:hover{opacity:1;text-decoration:underline}
 .hero h1{font-size:clamp(36px,5.2vw,58px);line-height:1.15}
 .hero .lead{font-size:18px;max-width:34em;margin-top:16px;color:#e4e3ff}
 .hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.quote{border-inline-start:3px solid #fff;padding-inline-start:18px;font-family:"Reem Kufi";font-size:clamp(22px,2.4vw,28px);line-height:1.6;color:#fff}
+.quote{border-inline-start:3px solid #fff;padding-inline-start:18px;font-family:inherit;font-size:clamp(22px,2.4vw,28px);line-height:1.6;color:#fff}
 .quote small{display:block;font:14px/1.6 "IBM Plex Sans Arabic";color:#cfcdfa;margin-top:8px}
 .road{display:block;width:100%;height:clamp(170px,24vw,300px);margin-top:24px}
 .preview{background:var(--soft);color:var(--mut);font-size:14px;text-align:center;padding:8px 16px}
@@ -110,7 +110,7 @@ fieldset[hidden]{display:none}
 .limits ul{margin:8px 0 0;padding-inline-start:20px;color:var(--mut)}
 .phil{background:var(--deep);color:#fff}
 .phil .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
-.phil .lines{font-family:"Reem Kufi";font-size:clamp(22px,2.6vw,30px);line-height:1.8}
+.phil .lines{font-family:inherit;font-size:clamp(22px,2.6vw,30px);line-height:1.8}
 .phil p{color:#dcdbfb}
 .phil p+p{margin-top:12px}
 .faq{display:grid;gap:10px;margin-top:22px;max-width:860px}
@@ -124,13 +124,13 @@ footer{background:var(--deep);color:#cfcdfa;font-size:14px}
 footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 footer b{color:#fff}
 .est{margin-top:18px;background:var(--bg);border-radius:12px;padding:14px 16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.est b{font-family:"Reem Kufi";font-size:clamp(22px,2.4vw,28px);white-space:nowrap}
+.est b{font-family:inherit;font-size:clamp(22px,2.4vw,28px);white-space:nowrap}
 .est small{display:block;color:var(--mut);font-size:13.5px}
 .req{background:var(--soft)}
 .pk{background:var(--ind);color:#fff;border-radius:16px;padding:clamp(18px,2.4vw,26px)}
 .pk small{color:#dcdbfb;font-size:14px}
 .pk h3{font-size:clamp(22px,2.4vw,28px);margin-top:4px}
-.pk b{display:block;font-family:"Reem Kufi";font-size:clamp(28px,3.4vw,40px);margin-top:6px;white-space:nowrap}
+.pk b{display:block;font-family:inherit;font-size:clamp(28px,3.4vw,40px);margin-top:6px;white-space:nowrap}
 .pk .fp{display:inline-block;background:#fff;color:var(--deep);font-weight:700;font-size:14px;border-radius:999px;padding:3px 12px;margin-top:6px}
 .pk .fp:empty{display:none}
 .pk p{color:#dcdbfb;margin-top:10px;font-size:15px}
@@ -143,7 +143,7 @@ footer b{color:#fff}
 
 .reqg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:26px;align-items:start}
 .sum{margin-top:14px;background:var(--ind);color:#fff;border-radius:14px;padding:16px 18px}
-.sum b{font-family:"Reem Kufi";font-size:clamp(26px,3vw,34px);display:block;white-space:nowrap}
+.sum b{font-family:inherit;font-size:clamp(26px,3vw,34px);display:block;white-space:nowrap}
 .sum del{display:block;color:#cfcdfa;font-size:15px;white-space:nowrap}
 .sum del:empty{display:none}
 .deal{display:inline-block;background:#fff;color:var(--deep);font-weight:700;font-size:14px;border-radius:999px;padding:3px 12px;margin-bottom:6px}
@@ -167,7 +167,7 @@ footer b{color:#fff}
 @media(max-width:600px){nav{position:static}nav .wrap{gap:12px;flex-wrap:nowrap}nav .btn{min-height:40px;padding:0 14px;font-size:14px;margin-inline-start:auto;white-space:nowrap}.brand{font-size:22px}nav ul{display:none}.offer,.fields .two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#rider{display:none}}
 </style>
-<style>.guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px;padding:0;list-style:none}.guides a{display:block;height:100%;padding:18px 20px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--soft)}.guides a:hover{border-color:var(--ind)}.guides b{display:block;font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-size:19px;margin-bottom:6px}.guides span{color:var(--mut);font-size:15px}</style>
+<style>.guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px;padding:0;list-style:none}.guides a{display:block;height:100%;padding:18px 20px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--soft)}.guides a:hover{border-color:var(--ind)}.guides b{display:block;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:19px;margin-bottom:6px}.guides span{color:var(--mut);font-size:15px}</style>
 </head>
 <body>
 <nav><div class="wrap">
